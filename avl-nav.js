@@ -249,39 +249,57 @@
   }
 })();
 
-/* ═══ Modo oscuro: corrector de contraste ═══════════════════════════════
+/* ═══ Modo oscuro: corrector de contraste + botón de tema ═════════════════
    Las suites tienen cientos de colores escritos a mano para fondo claro.
-   Solo con <html data-theme="dark">, este bloque:
+   Con <html data-theme="dark">, el corrector:
    1. convierte los fondos blancos o grises muy claros en el papel oscuro;
    2. deja en tinta oscura el texto que está sobre pastel (como en la portada);
    3. aclara, sin cambiar el tono, el texto oscuro que queda sobre fondo oscuro.
-   Se vuelve a pasar cuando la página añade contenido (quizzes, resultados…). */
+   Guarda lo que tocaba cada elemento para poder deshacerlo al volver a claro.
+   El botón de la barra flotante cambia el tema y lo guarda (avvlab_theme),
+   el mismo que usa la portada. */
 (function () {
   var root = document.documentElement;
-  if (root.getAttribute('data-theme') !== 'dark') return;
   var SURFACE = [38, 35, 32], INK = '#1f1d1a';
+  function isDark() { return root.getAttribute('data-theme') === 'dark'; }
   function rgb(c) { var m = c && c.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1] : null; }
   function lum(c) { return [0, 1, 2].reduce(function (s, i) { var v = c[i] / 255; v = v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return s + [.2126, .7152, .0722][i] * v; }, 0); }
   function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
-  function skip(el) { return el.closest('svg, canvas, video, img, .avl-nav'); }
+  function skip(el) { return el.closest('svg, canvas, video, img, #avl-nav'); }
   function bgOf(el) {
-    for (var e = el; e && e !== document.documentElement; e = e.parentElement) {
+    for (var e = el; e && e !== root; e = e.parentElement) {
       var s = getComputedStyle(e);
       if (s.backgroundImage && s.backgroundImage !== 'none') return null;
       var c = rgb(s.backgroundColor); if (c && c[3] > .5) return c;
     }
     return [27, 25, 23];
   }
+  /* cambia una propiedad recordando el valor original (una sola vez) */
+  function put(el, prop, val) {
+    var key = prop === 'color' ? 'avlFg' : 'avlBg';
+    if (!(key in el.dataset)) el.dataset[key] = el.style.getPropertyValue(prop) + '|' + el.style.getPropertyPriority(prop);
+    el.style.setProperty(prop, val, 'important');
+  }
+  function undo() {
+    document.querySelectorAll('[data-avl-fg], [data-avl-bg]').forEach(function (el) {
+      [['color', 'avlFg'], ['background-color', 'avlBg']].forEach(function (p) {
+        if (!(p[1] in el.dataset)) return;
+        var v = el.dataset[p[1]].split('|');
+        if (v[0]) el.style.setProperty(p[0], v[0], v[1]); else el.style.removeProperty(p[0]);
+        delete el.dataset[p[1]];
+      });
+    });
+  }
   function pass() {
-    var all = document.body.querySelectorAll('*'), i, el, s, c;
-    /* 1 · fondos claros neutros → papel oscuro */
+    if (!isDark()) return;
+    var all = document.body.querySelectorAll('*'), i, el, c;
+    /* 1 · fondos claros neutros → papel oscuro (solo cajas con contenido) */
     for (i = 0; i < all.length; i++) {
       el = all[i]; if (skip(el) || el.type === 'range') continue;
-      /* solo cajas con contenido: rayas, puntos y barras vacías conservan su color */
       if (!el.childElementCount && !el.textContent.trim()) continue;
       c = rgb(getComputedStyle(el).backgroundColor);
       if (c && c[3] > .5 && Math.min(c[0], c[1], c[2]) > 225 && Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) < 22)
-        el.style.setProperty('background-color', 'rgb(' + SURFACE + ')', 'important');
+        put(el, 'background-color', 'rgb(' + SURFACE + ')');
     }
     /* 2 y 3 · texto */
     for (i = 0; i < all.length; i++) {
@@ -290,16 +308,42 @@
       if (!has) continue;
       var fg = rgb(getComputedStyle(el).color), bg = bgOf(el);
       if (!fg || !bg || ratio(fg, bg) >= 4.5) continue;
-      if (lum(bg) > .35) { el.style.setProperty('color', INK, 'important'); continue; }
+      if (lum(bg) > .35) { put(el, 'color', INK); continue; }
       for (var k = 1, out = fg; k <= 10 && ratio(out, bg) < 4.5; k++) {
         out = fg.map(function (v, j) { return j < 3 ? Math.round(v + (247 - v) * k / 10) : v; });
       }
-      el.style.setProperty('color', 'rgb(' + out.slice(0, 3) + ')', 'important');
+      put(el, 'color', 'rgb(' + out.slice(0, 3) + ')');
     }
   }
   var pend = false;
-  function later() { if (pend) return; pend = true; setTimeout(function () { pend = false; pass(); }, 250); }
+  function later() { if (pend || !isDark()) return; pend = true; setTimeout(function () { pend = false; pass(); }, 250); }
+
+  /* ── Botón de tema en la barra flotante ── */
+  var SUN = '<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="3" stroke="currentColor" stroke-width="1.6"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  var MOON = '<svg aria-hidden="true" focusable="false" viewBox="0 0 16 16" fill="none"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+  function paint(btn) {
+    var d = isDark();
+    btn.innerHTML = d ? SUN : MOON;
+    btn.title = d ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-pressed', d ? 'true' : 'false');
+  }
+  function setTheme(t, btn) {
+    root.setAttribute('data-theme', t);
+    try { localStorage.setItem('avvlab_theme', t); } catch (e) {}
+    if (t === 'dark') pass(); else undo();
+    if (btn) paint(btn);
+  }
   function start() {
+    var nav = document.getElementById('avl-nav'), btn = null;
+    if (nav) {
+      btn = document.createElement('button');
+      btn.type = 'button'; btn.className = 'avl-nav-btn avl-nav-theme';
+      btn.addEventListener('click', function () { setTheme(isDark() ? 'light' : 'dark', btn); });
+      var back = nav.querySelector('#avl-back-btn');
+      back ? back.insertAdjacentElement('afterend', btn) : nav.appendChild(btn);
+      paint(btn);
+    }
     pass();
     new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
   }
