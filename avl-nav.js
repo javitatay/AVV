@@ -248,3 +248,60 @@
     a11yInit();
   }
 })();
+
+/* ═══ Modo oscuro: corrector de contraste ═══════════════════════════════
+   Las suites tienen cientos de colores escritos a mano para fondo claro.
+   Solo con <html data-theme="dark">, este bloque:
+   1. convierte los fondos blancos o grises muy claros en el papel oscuro;
+   2. deja en tinta oscura el texto que está sobre pastel (como en la portada);
+   3. aclara, sin cambiar el tono, el texto oscuro que queda sobre fondo oscuro.
+   Se vuelve a pasar cuando la página añade contenido (quizzes, resultados…). */
+(function () {
+  var root = document.documentElement;
+  if (root.getAttribute('data-theme') !== 'dark') return;
+  var SURFACE = [38, 35, 32], INK = '#1f1d1a';
+  function rgb(c) { var m = c && c.match(/[\d.]+/g); return m ? [+m[0], +m[1], +m[2], m.length > 3 ? +m[3] : 1] : null; }
+  function lum(c) { return [0, 1, 2].reduce(function (s, i) { var v = c[i] / 255; v = v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); return s + [.2126, .7152, .0722][i] * v; }, 0); }
+  function ratio(a, b) { var x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); }
+  function skip(el) { return el.closest('svg, canvas, video, img, .avl-nav'); }
+  function bgOf(el) {
+    for (var e = el; e && e !== document.documentElement; e = e.parentElement) {
+      var s = getComputedStyle(e);
+      if (s.backgroundImage && s.backgroundImage !== 'none') return null;
+      var c = rgb(s.backgroundColor); if (c && c[3] > .5) return c;
+    }
+    return [27, 25, 23];
+  }
+  function pass() {
+    var all = document.body.querySelectorAll('*'), i, el, s, c;
+    /* 1 · fondos claros neutros → papel oscuro */
+    for (i = 0; i < all.length; i++) {
+      el = all[i]; if (skip(el) || el.type === 'range') continue;
+      /* solo cajas con contenido: rayas, puntos y barras vacías conservan su color */
+      if (!el.childElementCount && !el.textContent.trim()) continue;
+      c = rgb(getComputedStyle(el).backgroundColor);
+      if (c && c[3] > .5 && Math.min(c[0], c[1], c[2]) > 225 && Math.max(c[0], c[1], c[2]) - Math.min(c[0], c[1], c[2]) < 22)
+        el.style.setProperty('background-color', 'rgb(' + SURFACE + ')', 'important');
+    }
+    /* 2 y 3 · texto */
+    for (i = 0; i < all.length; i++) {
+      el = all[i]; if (skip(el)) continue;
+      var has = false; for (var n = el.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.textContent.trim()) { has = true; break; }
+      if (!has) continue;
+      var fg = rgb(getComputedStyle(el).color), bg = bgOf(el);
+      if (!fg || !bg || ratio(fg, bg) >= 4.5) continue;
+      if (lum(bg) > .35) { el.style.setProperty('color', INK, 'important'); continue; }
+      for (var k = 1, out = fg; k <= 10 && ratio(out, bg) < 4.5; k++) {
+        out = fg.map(function (v, j) { return j < 3 ? Math.round(v + (247 - v) * k / 10) : v; });
+      }
+      el.style.setProperty('color', 'rgb(' + out.slice(0, 3) + ')', 'important');
+    }
+  }
+  var pend = false;
+  function later() { if (pend) return; pend = true; setTimeout(function () { pend = false; pass(); }, 250); }
+  function start() {
+    pass();
+    new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();

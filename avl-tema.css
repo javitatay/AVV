@@ -311,3 +311,76 @@ html.avl-tema :is(.led-indicator, .pulse) { animation: none !important; }
 @media (prefers-reduced-motion: reduce) {
   html.avl-tema *, html.avl-tema *::before, html.avl-tema *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
 }
+
+/* ═══════════════════════════════════════════════════════════════════
+   MODO OSCURO de las suites — el mismo que elige el usuario en la portada
+   (localStorage "avvlab_theme" → <html data-theme="dark">, aplicado en el <head>).
+   Igual que en la portada: el papel se oscurece, los pasteles NO;
+   el texto sobre pastel sigue en tinta oscura.
+   ═══════════════════════════════════════════════════════════════════ */
+html.avl-tema[data-theme="dark"] {
+  color-scheme: dark;
+  --t-bg: #1b1917; --t-surface: #262320; --t-fg: #f7f6f3; --t-mid: #b3aea4;
+  --t-line: #38342f; --t-ink: #a9a499; --t-ink-fixed: #1f1d1a;
+}
+/* Familia A: Vídeo e Iluminación */
+html.avl-tema[data-theme="dark"]:is([data-avl-suite="video"], [data-avl-suite="iluminacion"]) {
+  --bg: #1b1917; --bg2: #24211e; --bg3: #2c2925; --white: #262320;
+  --border: #38342f; --border2: #4a453f;
+  --text: #f7f6f3; --text2: #d6d1c7; --text3: #b3aea4;
+  --navy: #c9d4f2; --navy2: #b7c5ee; --navy3: #a7b8e8;
+  --shadow: 0 1px 3px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+}
+/* Familia B: Resolume, MagicQ, After Effects e Illustrator */
+html.avl-tema[data-theme="dark"]:is([data-avl-suite="resolume"], [data-avl-suite="magicq"], [data-avl-suite="after-effects"], [data-avl-suite="illustrator"]) {
+  --bg-void: #1b1917; --bg-deep: #1b1917; --bg-surface: #262320; --bg-raised: #2c2925; --bg-panel: #24211e;
+  --bg-button: #34302b; --bg-button-lit: #3e3a34;
+  --text-primary: #f7f6f3; --text-secondary: #d6d1c7; --text-dim: #b3aea4;
+  --border-dark: #38342f; --border-mid: #4a453f;
+}
+/* Acentos de cada suite: más claros para que se lean sobre fondo oscuro */
+html.avl-tema[data-theme="dark"][data-avl-suite="resolume"] {
+  --green: #8fd3b6; --green-dim: #6cbf9d; --green-glow: rgba(143,211,182,.12); --green-line: rgba(143,211,182,.35);
+  --amber: #e8c35a; --red: #f08a96;
+}
+html.avl-tema[data-theme="dark"][data-avl-suite="magicq"] {
+  --mq-orange: #8fb1ff; --mq-orange-dim: #7aa0f5; --mq-orange-glow: #a9c3ff; --mq-amber: #8fb1ff;
+  --border-orange: rgba(143,177,255,.4);
+}
+html.avl-tema[data-theme="dark"][data-avl-suite="after-effects"] {
+  --ae-blue: #b9a2ec; --ae-blue-dim: #a58ae0; --ae-blue-glow: #c9b6f2; --border-accent: rgba(185,162,236,.35);
+  --surface: #262320; --surf2: #24211e; --border: rgba(185,162,236,.25); --bord2: rgba(185,162,236,.12);
+  --blue: #b9a2ec; --blue-l: #b9a2ec; --orange: #f0a36b; --orange-l: #f0a36b; --cyan: #6cc4ea;
+  --purple: #c4a3f0; --green: #7fd19b; --red: #f08aa0; --yellow: #e8c35a;
+  --text: #f7f6f3; --text2: #d6d1c7; --text3: #c4b5e8;
+  --shadow-base: 0 1px 3px rgba(0,0,0,.4), 0 4px 12px rgba(0,0,0,.3);
+}
+html.avl-tema[data-theme="dark"][data-avl-suite="illustrator"] {
+  --ai-orange: #f0a36b; --ai-orange-dim: #e08d50; --ai-orange-glow: #f4b585; --ai-amber: #f0a36b; --ai-yellow: #f2b07a;
+  --border-orange: rgba(240,163,107,.35);
+}
+html.avl-tema[data-theme="dark"][data-avl-suite="resolume"] .cmd { color: #8fd3b6; }
+
+/* Sobre pastel, el texto sigue en tinta oscura */
+html.avl-tema[data-theme="dark"] :is(
+  .landing-hero, .landing-hero *, .hero, .hero-section, .nav-tab.active, .inner-tab.active,
+  .sidebar-version, .sb-ver, .page-tag, .ptag, .sec-label, .module-icon, .top-header .logo-icon,
+  .avl-rel a:hover
+) { color: var(--t-ink-fixed) !important; }
+html.avl-tema[data-theme="dark"] :is(.hero, .hero-section) :is(.hero-title, .hero-title *, h1, h1 span) { color: var(--t-ink-fixed) !important; }
+html.avl-tema[data-theme="dark"] :is(.landing-title span, .landing-title em) { color: var(--t-fg) !important; }
+html.avl-tema[data-theme="dark"] .nav-tab.active .nav-num { color: var(--t-ink-fixed) !important; }
+html.avl-tema[data-theme="dark"] :is(.sidebar, .sb) .nav-item.active,
+html.avl-tema[data-theme="dark"] :is(.sidebar, .sb) .nav-item.active * { color: var(--t-ink-fixed) !important; }
+html.avl-tema[data-theme="dark"] :is(.sidebar, .sb) .nav-item:hover { background: rgba(247,246,243,.07) !important; }
+
+/* Botón principal: pastel de la suite con texto en tinta (como el botón amarillo de la portada) */
+html.avl-tema[data-theme="dark"] :is(.btn:not(.btn-secondary), .gv-btn-primary, .gm-btn-primary, .gr-btn-primary, .sc-btn-primary, .gmq-btn-primary, .gae-btn-primary, .atajos-btn.primary, .tool-btn:not(.tool-btn-sec), .btn-console.btn-orange, .btn-quiz-next, .rq-btn-next, .fb-btn-next, .pluma-action-btn:not(.ghost)) {
+  background: var(--t-tint) !important; color: var(--t-ink-fixed) !important; border-color: var(--t-tint) !important;
+}
+html.avl-tema[data-theme="dark"] main :is(input[type="text"], input[type="number"], input:not([type]), select, textarea):not(#searchInput):not(.search-input) {
+  border-color: #4a453f !important;
+}
+html.avl-tema[data-theme="dark"] main :is(input[type="text"], input[type="number"], input:not([type]), select, textarea):not(#searchInput):not(.search-input):focus {
+  border-color: var(--t-fg) !important;
+}
