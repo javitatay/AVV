@@ -578,7 +578,7 @@ button {
   border: 1px solid #ccc; background: #fff; cursor: pointer; font-family: inherit;
 }
 button:hover { background: #eee; }
-small { color: #8896b5; font-size: 11px; }
+small { color: #5f6b8a; font-size: 11px; }
 
 
 
@@ -598,7 +598,7 @@ canvas{display:block}
 .acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .acts button{font-size:11px;padding:4px 11px;border-radius:6px;border:1px solid #ccc9c4;background:#fff;color:#192A56;cursor:pointer;font-family:inherit}
 .acts button:hover{background:#edecea}
-.acts span{font-size:10px;color:#8896b5}
+.acts span{font-size:10px;color:#5f6b8a}
 .einput{position:absolute;display:none;z-index:20;align-items:center;gap:4px}
 .einput input{font-size:11px;padding:3px 6px;border:1.5px solid #378ADD;border-radius:4px;outline:none;width:92px;font-family:inherit;background:#fff;color:#111}
 .einput input:focus{box-shadow:0 0 0 3px rgba(55,138,221,0.25)}
@@ -813,7 +813,7 @@ canvas{display:block}
   color: var(--text3);
   padding: 8px 0 2px;
 }
-.ss-foot a { color: #189BEA; text-decoration: none; }
+.ss-foot a { color: #0b6aa8; text-decoration: none; }
 .ss-foot a:hover { text-decoration: underline; }
 
 .ss-disclaimer {
@@ -830,7 +830,7 @@ canvas{display:block}
 }
 .ss-disclaimer-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
 .ss-disclaimer-body strong { color: var(--text); }
-.ss-disclaimer-body a { color: #189BEA; text-decoration: none; font-weight: 600; }
+.ss-disclaimer-body a { color: #0b6aa8; text-decoration: none; font-weight: 600; }
 .ss-disclaimer-body a:hover { text-decoration: underline; }
 
 /* ═══ SPRINT 1 · A: focus-visible global ══════════════════════════════════ */
@@ -5248,7 +5248,7 @@ function renderFstops() {
   stops.forEach((s, i) => {
     const div = document.createElement('div');
     const size = Math.max(28, 56 - i * 4);
-    div.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;background:rgba(25,42,86,${0.08+(10-i)*0.07});border:1px solid rgba(25,42,86,0.15);display:flex;align-items:center;justify-content:center;font-size:${size>34?11:9}px;color:var(--navy);font-family:'Inter',sans-serif;`;
+    div.style.cssText = `width:${size}px;height:${size}px;border-radius:50%;background:rgba(25,42,86,${0.08+(10-i)*0.07});border:1px solid rgba(25,42,86,0.15);display:flex;align-items:center;justify-content:center;font-size:${size>34?11:9}px;color:${0.08+(10-i)*0.07>0.55?'#fff':'var(--navy)'};font-family:'Inter',sans-serif;`;
     div.textContent = `f/${s}`;
     container.appendChild(div);
   });

@@ -574,7 +574,7 @@ font-family: var(--font-body);
         }
 
         .mq-table .highlight { color: var(--mq-orange); font-family: var(--font-mono); font-weight: 700; }
-        .mq-table .ok { color: #00C864; }
+        .mq-table .ok { color: #0a7a40; }
         .mq-table .warn { color: #1E4A9A; }
 
         /* ─── STEP LIST ─── */
@@ -637,6 +637,10 @@ font-family: var(--font-body);
         }
 
         .cmd-comment { color: #6A8FAA; }
+        /* sobre el fondo oscuro del bloque, los acentos en azul claro */
+        .cmd-block span[style*="--mq-orange"], .cmd-block strong { color: #8fb1ff !important; }
+        .cmy-light-wrap .cmy-row-lbl { color: #b3aea4; }
+        .cmy-light-wrap .cmy-row-val { color: #f7f6f3; }
 
         /* ─── BUTTON GRID (Console style) ─── */
         .button-grid {
@@ -1241,9 +1245,9 @@ code, .mono, [class*="mono"], [style*="font-family:monospace"],
 .cmy-controls { display:flex; flex-direction:column; gap:14px; padding:14px; background:var(--bg-panel); border:1px solid var(--border-dark); border-radius:8px; }
 .cmy-slider-row { display:grid; grid-template-columns:80px 1fr 50px; gap:10px; align-items:center; }
 .cmy-slider-lbl { font-size:13px; font-weight:700; }
-.cmy-slider-lbl.cyan    { color:#06b6d4; }
+.cmy-slider-lbl.cyan    { color:#0e7490; }
 .cmy-slider-lbl.magenta { color:#d946ef; }
-.cmy-slider-lbl.yellow  { color:#eab308; }
+.cmy-slider-lbl.yellow  { color:#a16207; }
 .cmy-slider-row input[type=range] { width:100%; accent-color:var(--mq-orange); }
 .cmy-slider-row .cmy-row-val { text-align:right; }
 .cmy-difference { padding:8px 12px; background:var(--bg-surface); border:1px solid var(--border-dark); border-radius:6px; font-size:11.5px; font-family:var(--font-mono); color:var(--text-dim); text-align:center; margin-top:6px; }
@@ -3008,7 +3012,7 @@ textarea:focus-visible {
                         <div style="font-size:12px;color:var(--text-secondary);margin-top:6px;">Color wheel<br>RGB / CMY</div>
                     </div>
                     <div style="background:rgba(0,200,100,0.1);border:1px solid rgba(0,200,100,0.3);border-radius:6px;padding:16px;text-align:center;">
-                        <div style="font-family:var(--font-head);font-size:24px;font-weight:700;color:#00DD88;">BEAM</div>
+                        <div style="font-family:var(--font-head);font-size:24px;font-weight:700;color:#0a7a40;">BEAM</div>
                         <div style="font-size:12px;color:var(--text-secondary);margin-top:6px;">Gobo, Zoom<br>Focus, Iris</div>
                     </div>
                     <div style="background:rgba(255,210,0,0.1);border:1px solid rgba(255,210,0,0.3);border-radius:6px;padding:16px;text-align:center;">

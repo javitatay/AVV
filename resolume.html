@@ -4572,7 +4572,7 @@ function syncCalc() {
 
   // Result panel
   const resultEl = document.getElementById('syncResult');
-  const statusColor = isSynced ? 'var(--green)' : '#f59e0b';
+  const statusColor = isSynced ? 'var(--green)' : '#b45309';
   const statusIcon  = isSynced ? '✅' : '⚠️';
   const statusText  = isSynced ? 'SINCRONIZADO' : 'DERIVA DETECTADA';
 
@@ -4605,7 +4605,7 @@ function syncCalc() {
       </div>
       <div class="result-item">
         <div class="result-label">Deriva por loop</div>
-        <div class="result-value" style="font-size:20px;color:${driftPct<1?'var(--green)':driftPct<5?'#f59e0b':'#ef4444'}">${driftPct.toFixed(2)}</div>
+        <div class="result-value" style="font-size:20px;color:${driftPct<1?'var(--green)':driftPct<5?'#b45309':'#c62828'}">${driftPct.toFixed(2)}</div>
         <div class="result-unit">%</div>
       </div>
     </div>
@@ -4953,7 +4953,7 @@ function syncCalc() {
 
   // Result panel
   const resultEl = document.getElementById('syncResult');
-  const statusColor = isSynced ? 'var(--green)' : '#f59e0b';
+  const statusColor = isSynced ? 'var(--green)' : '#b45309';
   const statusIcon  = isSynced ? '✅' : '⚠️';
   const statusText  = isSynced ? 'SINCRONIZADO' : 'DERIVA DETECTADA';
 
@@ -4986,7 +4986,7 @@ function syncCalc() {
       </div>
       <div class="result-item">
         <div class="result-label">Deriva por loop</div>
-        <div class="result-value" style="font-size:20px;color:${driftPct<1?'var(--green)':driftPct<5?'#f59e0b':'#ef4444'}">${driftPct.toFixed(2)}</div>
+        <div class="result-value" style="font-size:20px;color:${driftPct<1?'var(--green)':driftPct<5?'#b45309':'#c62828'}">${driftPct.toFixed(2)}</div>
         <div class="result-unit">%</div>
       </div>
     </div>
@@ -6348,7 +6348,7 @@ function filterFX() {
         const col = CAT_COLORS[fx.cat] || 'var(--green)';
         const lbl = CAT_LABELS[fx.cat] || fx.cat;
         const badge = fx.type === 'audio'
-          ? '<span style="font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;background:#1abc9c22;color:#1abc9c;border-radius:20px;padding:2px 7px;margin-left:6px">AUDIO</span>'
+          ? '<span style="font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;background:#1abc9c22;color:#0e7c66;border-radius:20px;padding:2px 7px;margin-left:6px">AUDIO</span>'
           : '<span style="font-size:9px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;background:#1d6aa522;color:#16588a;border-radius:20px;padding:2px 7px;margin-left:6px">VÍDEO</span>';
         return `<div class="box" style="border-top:3px solid ${col}">
           <h3 class="h4" style="display:flex;align-items:center;flex-wrap:wrap;gap:4px">${fx.name}${badge}</h3>
