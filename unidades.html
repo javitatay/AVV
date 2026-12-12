@@ -133,6 +133,14 @@ a:focus-visible,[role="tab"]:focus-visible,.unit:focus-visible{outline:3px solid
 @media(max-width:640px){.wrap{padding:20px 16px 48px}.top-in{padding:8px 14px}.uhead{padding:18px;box-shadow:5px 5px 0 var(--stroke-c)}.sh{flex-wrap:wrap}.sh>div{flex:1 1 calc(100% - 60px)}.more{margin-left:54px}.vids{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vid .vs{display:none}.less,.mods,.games,.sw{grid-template-columns:1fr}.btn .lb{display:none}.btn{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
+
+/* Pantallas táctiles: objetivos de al menos 44 px */
+@media (pointer: coarse){
+  .btn{height:44px;min-width:44px}
+  .ut{min-height:44px}
+  .more{position:relative}
+  .more::after{content:"";position:absolute;inset:-10px -4px}
+}
 </style>
 </head>
 <body>

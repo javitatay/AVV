@@ -353,6 +353,15 @@ input[type=number]{width:96px;font-family:var(--font-mono)}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
+
+/* Pantallas táctiles: objetivos de al menos 44 px */
+@media (pointer: coarse){
+  .menu-btn,.theme-toggle,.home-btn{height:44px}
+  .theme-toggle,.home-btn{width:44px}
+  .menu-btn{min-width:44px}
+  .brand,.side a.side-home{min-height:44px}
+  .side a{padding-top:10px;padding-bottom:10px}
+}
 </style>
 </head>
 <body>

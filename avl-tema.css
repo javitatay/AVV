@@ -384,3 +384,11 @@ html.avl-tema[data-theme="dark"] main :is(input[type="text"], input[type="number
 html.avl-tema[data-theme="dark"] main :is(input[type="text"], input[type="number"], input:not([type]), select, textarea):not(#searchInput):not(.search-input):focus {
   border-color: var(--t-fg) !important;
 }
+
+/* ── Pantallas táctiles: objetivos de al menos 44 px ── */
+@media (pointer: coarse) {
+  html.avl-tema .nav-tab,
+  html.avl-tema .nav-item,
+  html.avl-tema .search-input { min-height: 44px; }
+  html.avl-tema .mobile-btn { min-width: 44px; min-height: 44px; }
+}
